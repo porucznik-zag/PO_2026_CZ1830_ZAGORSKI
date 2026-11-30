@@ -22,8 +22,7 @@ class OptionsParserTest {
                 Arguments.of(new String[]{"f"}, new ArrayList<>(List.of(MoveDirection.FORWARD))),
                 Arguments.of(new String[]{"b"}, new ArrayList<>(List.of(MoveDirection.BACKWARD))),
                 Arguments.of(new String[]{"r"}, new ArrayList<>(List.of(MoveDirection.RIGHT))),
-                Arguments.of(new String[]{"l"}, new ArrayList<>(List.of(MoveDirection.LEFT))),
-                Arguments.of(new String[]{"?"}, new ArrayList<>())
+                Arguments.of(new String[]{"l"}, new ArrayList<>(List.of(MoveDirection.LEFT)))
         );
     }
 
@@ -42,20 +41,20 @@ class OptionsParserTest {
 
     @Test
     void differentLettersAreParsed() throws UnsupportedParameterException {
-        assertEquals(new ArrayList<>(List.of(
-                MoveDirection.FORWARD,
-                MoveDirection.BACKWARD,
-                MoveDirection.RIGHT,
-                MoveDirection.LEFT,
-                MoveDirection.RIGHT,
-                MoveDirection.RIGHT,
-                MoveDirection.BACKWARD
-        )), OptionsParser.parse(new String[]{"f", "b", "r", "l", "!", "r", "r", "b", "?"}));
+        UnsupportedParameterException exception = assertThrows(
+                UnsupportedParameterException.class,
+                () -> OptionsParser.parse(new String[]{"f", "b", "r", "l", "!", "r", "r", "b"})
+        );
+
+        assertEquals("Unsupported parameter: !", exception.getMessage());
     }
 
     @Test
     void incorrectArgsParsing() throws UnsupportedParameterException {
-        assertEquals(new ArrayList<>(), OptionsParser.parse(new String[]{"k", "a", "m", "y", "k", "?", "TAK", "a co", "?"}));
+        assertThrows(
+                UnsupportedParameterException.class,
+                () -> OptionsParser.parse(new String[]{"k", "a", "m", "y", "k", "?", "TAK", "a co", "?"})
+        );
     }
 
 }
