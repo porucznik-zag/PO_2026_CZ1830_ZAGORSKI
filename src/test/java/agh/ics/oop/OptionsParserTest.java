@@ -1,6 +1,7 @@
 package agh.ics.oop;
 
 import agh.ics.oop.model.MoveDirection;
+import agh.ics.oop.model.UnsupportedParameterException;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -21,8 +22,7 @@ class OptionsParserTest {
                 Arguments.of(new String[]{"f"}, new ArrayList<>(List.of(MoveDirection.FORWARD))),
                 Arguments.of(new String[]{"b"}, new ArrayList<>(List.of(MoveDirection.BACKWARD))),
                 Arguments.of(new String[]{"r"}, new ArrayList<>(List.of(MoveDirection.RIGHT))),
-                Arguments.of(new String[]{"l"}, new ArrayList<>(List.of(MoveDirection.LEFT))),
-                Arguments.of(new String[]{"?"}, new ArrayList<>())
+                Arguments.of(new String[]{"l"}, new ArrayList<>(List.of(MoveDirection.LEFT)))
         );
     }
 
@@ -30,8 +30,9 @@ class OptionsParserTest {
     @ParameterizedTest(name = "{0} should be parsed to {1}")
     @DisplayName("Parsing each letter individually")
     @MethodSource("provideIndividualLetters")
-    void eachLetterIsParsedIndividually(String[] input, List<MoveDirection> expectedOutput) {
+    void eachLetterIsParsedIndividually(String[] input, List<MoveDirection> expectedOutput) throws UnsupportedParameterException {
         // when
+        // List<MoveDirection> result = assertDoesNotThrow(() -> OptionsParser.parse(input)); // można też i tak
         List<MoveDirection> result = OptionsParser.parse(input);
 
         // then
@@ -39,21 +40,21 @@ class OptionsParserTest {
     }
 
     @Test
-    void differentLettersAreParsed() {
-        assertEquals(new ArrayList<>(List.of(
-                MoveDirection.FORWARD,
-                MoveDirection.BACKWARD,
-                MoveDirection.RIGHT,
-                MoveDirection.LEFT,
-                MoveDirection.RIGHT,
-                MoveDirection.RIGHT,
-                MoveDirection.BACKWARD
-        )), OptionsParser.parse(new String[]{"f", "b", "r", "l", "!", "r", "r", "b", "?"}));
+    void differentLettersAreParsed() throws UnsupportedParameterException {
+        UnsupportedParameterException exception = assertThrows(
+                UnsupportedParameterException.class,
+                () -> OptionsParser.parse(new String[]{"f", "b", "r", "l", "!", "r", "r", "b"})
+        );
+
+        assertEquals("Unsupported parameter: !", exception.getMessage());
     }
 
     @Test
-    void incorrectArgsParsing() {
-        assertEquals(new ArrayList<>(), OptionsParser.parse(new String[]{"k", "a", "m", "y", "k", "?", "TAK", "a co", "?"}));
+    void incorrectArgsParsing() throws UnsupportedParameterException {
+        assertThrows(
+                UnsupportedParameterException.class,
+                () -> OptionsParser.parse(new String[]{"k", "a", "m", "y", "k", "?", "TAK", "a co", "?"})
+        );
     }
 
 }
