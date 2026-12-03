@@ -4,14 +4,21 @@ import agh.ics.oop.model.MoveDirection;
 import agh.ics.oop.model.Vector2d;
 
 import java.util.List;
+import java.util.UUID;
 
 /**
  * The interface responsible for interacting with the map of the world.
  * Assumes that Vector2d and MoveDirection classes are defined.
  *
- * @author apohllo, idzik
+ * @author apohllo, idzik, porucznik-zag
  */
 public interface WorldMap extends MoveValidator {
+    /**
+     * Returns unique ID of WorldMap instance
+     *
+     * @return UUID value of ID.
+     */
+    UUID getId();
 
     /**
      * Place a new animal on the map.

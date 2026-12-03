@@ -2,19 +2,23 @@ package agh.ics.oop.model;
 
 import agh.ics.oop.model.util.MapVisualizer;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public abstract class AbstractWorldMap implements WorldMap{
+    private final UUID id;
     protected final Map<Vector2d, Animal> animals;
     protected final MapVisualizer visualizer;
     private final List<MapChangeListener> observers = new ArrayList<>();
 
     protected AbstractWorldMap() {
+        this.id = UUID.randomUUID();
         this.animals = new HashMap<>();
         this.visualizer = new MapVisualizer(this);
+    }
+
+    @Override
+    public UUID getId() {
+        return id;
     }
 
     public void addObserver(MapChangeListener observer) {
