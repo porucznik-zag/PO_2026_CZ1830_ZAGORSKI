@@ -1,6 +1,9 @@
 package agh.ics.oop;
 
 import agh.ics.oop.model.*;
+import agh.ics.oop.model.maps.AbstractWorldMap;
+import agh.ics.oop.model.maps.GrassField;
+import agh.ics.oop.model.maps.RectangularMap;
 
 import java.util.ArrayList;
 import java.util.List;

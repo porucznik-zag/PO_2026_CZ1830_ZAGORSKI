@@ -1,5 +1,8 @@
-package agh.ics.oop.model;
+package agh.ics.oop.model.elements;
 
+import agh.ics.oop.model.MoveDirection;
+import agh.ics.oop.model.Vector2d;
+import agh.ics.oop.model.maps.MoveValidator;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
