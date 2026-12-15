@@ -1,4 +1,9 @@
-package agh.ics.oop.model;
+package agh.ics.oop.model.elements;
+
+import agh.ics.oop.model.MapDirection;
+import agh.ics.oop.model.MoveDirection;
+import agh.ics.oop.model.maps.MoveValidator;
+import agh.ics.oop.model.Vector2d;
 
 public class Animal implements WorldElement {
     protected static final MapDirection DEFAULT_ORIENTATION = MapDirection.NORTH;

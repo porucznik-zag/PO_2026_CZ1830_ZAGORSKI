@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class OptionsParser {
-    static List<MoveDirection> parse(String[] args) throws UnsupportedParameterException {
+    public static List<MoveDirection> parse(String[] args) throws UnsupportedParameterException {
         List<MoveDirection> result = new ArrayList<>();
 
         for (String arg: args) {

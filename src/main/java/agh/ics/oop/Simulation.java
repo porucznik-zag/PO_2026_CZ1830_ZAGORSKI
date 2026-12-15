@@ -1,6 +1,9 @@
 package agh.ics.oop;
 
 import agh.ics.oop.model.*;
+import agh.ics.oop.model.elements.Animal;
+import agh.ics.oop.model.maps.RectangularMap;
+import agh.ics.oop.model.maps.WorldMap;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -45,6 +48,14 @@ public class Simulation implements Runnable {
         }
 
         for (MoveDirection direction: animalsMoves) {
+            // opóźnienie czasowa dla lepszego efektu UI/UX
+            try {
+                Thread.sleep(600);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                return;
+            }
+
             int currentAnimalIndex = currentMoveIndex % numberOfAnimals;
             Animal currentAnimal = animals.get(currentAnimalIndex);
 

@@ -1,0 +1,99 @@
+.root {
+    -fx-background-color: #f5f5f7;
+    -fx-font-size: 14px;
+}
+
+.label {
+    -fx-text-fill: #333333;
+}
+
+.text-field, .combo-box {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #cccccc;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-font-size: 14px;
+    -fx-text-fill: #333333;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.text-field {
+    -fx-padding: 5 7.5 5 7.5;
+    -fx-prompt-text-fill: #999999;
+}
+
+.combo-box {
+    -fx-padding: 2.5 5 2.5 5;
+    -fx-cursor: hand;
+}
+
+.text-field:focused, .combo-box:focused, .combo-box:showing {
+    -fx-border-color: #555555;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: #333333;
+    -fx-background-color: transparent;
+}
+
+.combo-box .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.combo-box .arrow {
+    -fx-background-color: #555555;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #555555;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+}
+
+.combo-box-popup .list-view .list-cell {
+    -fx-padding: 5 7.5 5 7.5;
+    -fx-text-fill: #333333;
+    -fx-background-color: #ffffff;
+}
+
+.combo-box-popup .list-view .list-cell:filled:hover,
+.combo-box-popup .list-view .list-cell:filled:selected {
+    -fx-background-color: #555555;
+    -fx-text-fill: #ffffff;
+}
+
+.action-button {
+    -fx-background-color: #555555;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 20 8 20;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+}
+
+.action-button:hover {
+    -fx-background-color: #444444;
+    -fx-scale-x: 1.03;
+    -fx-scale-y: 1.03;
+}
+
+
+
+/* simulation */
+.status-badge {
+    -fx-padding: 8 20 8 20;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+}
+
+.map-grid .label {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+}
